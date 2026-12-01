@@ -20,7 +20,7 @@ export function Namesake({ block }: { block: NamesakeBlock }) {
           {(block.detail || block.close) && (
             <div className={styles.close}>
               {block.detail && (
-                <Reveal as="p" delay={2} className={`${section.mid} ${section.muted}`}>
+                <Reveal as="p" delay={2} className={`${section.mid} ${section.muted} ${styles.detail}`}>
                   {block.detail}
                 </Reveal>
               )}

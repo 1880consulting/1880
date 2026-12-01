@@ -1,10 +1,12 @@
 .inner {
-  --wrap-gap: 64px;
+  --wrap-gap: 56px;
 }
 
+/* The mark is a signature here, not a headline: the hero already carries the big one. */
 .year {
   overflow: hidden;
   line-height: 0;
+  width: min(100%, 440px);
 }
 
 .year svg {
@@ -18,12 +20,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 48px 32px;
+  gap: 40px 48px;
 }
 
-.lead {
+.row .lead {
   flex: 1.4 1 0;
   min-width: 0;
+  font-size: 40px;
+  line-height: 48px;
 }
 
 .close {
@@ -31,24 +35,43 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
-.closeLine {
-  font-size: 48px;
-  line-height: 1;
+.close .detail {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.close .closeLine {
+  font-size: 36px;
+  line-height: 40px;
 }
 
 @media (max-width: 900px) {
-  .lead,
+  .row .lead,
   .close {
     flex: 1 1 100%;
   }
 }
 
 @media (max-width: 560px) {
-  .closeLine {
-    font-size: 36px;
-    line-height: 40px;
+  .year {
+    width: min(100%, 280px);
+  }
+
+  .row .lead {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .close .closeLine {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .close .detail {
+    font-size: 18px;
+    line-height: 26px;
   }
 }
