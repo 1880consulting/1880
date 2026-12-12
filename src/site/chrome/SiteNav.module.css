@@ -202,7 +202,8 @@
 
 .menu a {
   display: inline-block;
-  font: 400 36px/40px var(--font-serif);
+  font: 400 36px/40px var(--font-sans);
+  letter-spacing: -0.01em;
   color: #fff;
   text-decoration: none;
   transform: translateY(48px);

@@ -65,26 +65,29 @@
   font-weight: 400;
 }
 
-/* Display lines are Bodoni, even when they aren't headings (e.g. a closing line). */
-.huge,
-.big {
-  font-family: var(--font-serif);
-}
-
 .huge {
   font-size: 72px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   max-width: 12em;
   text-wrap: balance;
 }
 
 .big {
   font-size: 60px;
-  line-height: 1;
-  letter-spacing: -0.005em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   max-width: 15em;
   text-wrap: balance;
+}
+
+/*
+ * Bodoni, for the few titles and short display lines that carry it (page
+ * titles get it from tokens.css). Long sentences stay in the grotesk.
+ */
+.serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
 }
 
 .mid {

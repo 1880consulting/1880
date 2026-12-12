@@ -9,7 +9,7 @@ export function ContactBand({ block, email }: { block: ContactBandBlock; email: 
   return (
     <section id={block.anchor} data-tone="ink" className={`${section.section} ${styles.band}`}>
       <div className={`${section.wrap} ${styles.inner}`}>
-        <Reveal as="h2" className={styles.title}>
+        <Reveal as="h2" className={`${section.serif} ${styles.title}`}>
           {block.title}
         </Reveal>
         {block.body && (

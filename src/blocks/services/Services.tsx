@@ -10,7 +10,7 @@ export function Services({ block }: { block: ServicesBlock }) {
       <div className={`${section.wrap} ${styles.inner}`}>
         <Reveal className={styles.head}>
           {block.eyebrow && <p className={section.eyebrow}>{block.eyebrow}</p>}
-          <h2 className={styles.title}>{block.title}</h2>
+          <h2 className={`${section.serif} ${styles.title}`}>{block.title}</h2>
         </Reveal>
         <Reveal as="ul" className={styles.list}>
           {block.items.map((item) => (
