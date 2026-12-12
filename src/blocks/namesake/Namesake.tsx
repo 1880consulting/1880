@@ -29,7 +29,11 @@ export function Namesake({ block }: { block: NamesakeBlock }) {
                 </Reveal>
               )}
               {block.close && (
-                <Reveal as="p" delay={3} className={`${section.huge} ${styles.closeLine}`}>
+                <Reveal
+                  as="p"
+                  delay={3}
+                  className={`${section.huge} ${section.serif} ${styles.closeLine}`}
+                >
                   {block.close}
                 </Reveal>
               )}
