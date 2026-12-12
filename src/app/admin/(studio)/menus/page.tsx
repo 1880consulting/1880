@@ -36,7 +36,6 @@ export default function MenusPage() {
 async function suggestions() {
   const pages = (await listEntries(pageType.id)).filter((p) => p.status === "published");
   const out = pages.map((p) => ({ label: p.title, href: pageType.path(p.slug) }));
-  out.push({ label: "Contact form", href: "/contact" });
   const home = await getPublishedBySlug(pageType.id, "");
   for (const b of home?.blocks ?? []) {
     if (typeof b.anchor === "string" && b.anchor)

@@ -1,5 +1,6 @@
+import { ContactForm } from "@/site/contact/ContactForm";
+import { sendInquiry } from "@/site/contact/actions";
 import section from "@/site/section.module.css";
-import { ButtonLink } from "@/site/ui/Button";
 import { CopyEmail } from "@/site/ui/CopyEmail";
 import { Reveal } from "@/site/ui/Reveal";
 import type { ContactBandBlock } from "./schema";
@@ -17,11 +18,9 @@ export function ContactBand({ block, email }: { block: ContactBandBlock; email: 
             {block.body}
           </Reveal>
         )}
-        {block.button && (
-          <Reveal delay={2}>
-            <ButtonLink href={block.button.href}>{block.button.label}</ButtonLink>
-          </Reveal>
-        )}
+        <Reveal delay={2}>
+          <ContactForm action={sendInquiry} email={email} />
+        </Reveal>
         {block.showEmail && (
           <Reveal delay={2}>
             <CopyEmail email={email} />
