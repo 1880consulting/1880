@@ -84,13 +84,11 @@
 }
 
 /*
- * Public site: Bodoni is the accent. Page titles (h1) use it; other titles and
- * display lines opt in with section.module.css's .serif. Neue Haas Grotesk
- * sets everything else, section headings included.
- * Portal: Bodoni for every heading.
+ * Bodoni is the accent (PLAN D52, D53). Page titles (h1) use it; on the public
+ * site a few other titles opt in with section.module.css's .serif. Neue Haas
+ * Grotesk sets everything else, section headings included.
  */
-[data-site] h1,
-[data-portal] :is(h1, h2, h3, h4, h5, h6) {
+:is([data-site], [data-portal]) h1 {
   font-family: var(--font-serif);
 }
 

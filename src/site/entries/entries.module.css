@@ -1,7 +1,7 @@
 /* Case studies and services: listings and detail pages, in the 1880 look. */
 
 .header {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 160px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
   padding-bottom: 96px;
 }
 
@@ -249,7 +249,7 @@ a.tag:hover {
   }
 
   .header {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 128px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
   }
 }
 

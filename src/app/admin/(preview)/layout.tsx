@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { SiteFooter } from "@/site/chrome/SiteFooter";
-import { SiteNav } from "@/site/chrome/SiteNav";
 import { site } from "@/site/content";
 import { getMenus } from "@/site/menus";
 import { FontKit } from "@/site/FontKit";
@@ -12,9 +11,7 @@ export default async function PreviewLayout({ children }: { children: React.Reac
   return (
     <div data-site className={`${libreBodoni.variable} ${libreBodoniExt.variable}`}>
       <FontKit />
-      <Suspense>
-        <SiteNav links={menus.main} cta={menus.button} />
-      </Suspense>
+      <Suspense></Suspense>
       <main id="main">{children}</main>
       <SiteFooter links={menus.footer} email={menus.showEmail ? site.email : null} />
     </div>

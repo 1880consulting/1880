@@ -7,7 +7,7 @@
 
 .inner {
   --wrap-gap: 32px;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 160px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
   padding-bottom: 96px;
 }
 
@@ -44,6 +44,6 @@
   }
 
   .inner {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 128px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
   }
 }

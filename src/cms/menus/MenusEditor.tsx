@@ -18,6 +18,8 @@ export interface MenusEditorProps {
   /** The email address the footer can show. */
   email: string;
   viewSiteHref: string;
+  /** Edit the top menu and its button. Off for a site with no top menu; their saved values are kept. */
+  topMenu?: boolean;
   save: (menus: Menus) => Promise<SaveMenusResult>;
 }
 
@@ -26,6 +28,7 @@ const key = (path: (string | number)[]) => path.join(".");
 
 /** Menus and footer (PLAN D28): edit the links, see a sketch, save to publish. */
 export function MenusEditor(props: MenusEditorProps) {
+  const topMenu = props.topMenu ?? true;
   const [menus, setMenusState] = useState(props.initial);
   const [saved, setSaved] = useState(() => JSON.stringify(props.initial));
   const [issues, setIssues] = useState<Issue[]>([]);
@@ -190,47 +193,51 @@ export function MenusEditor(props: MenusEditorProps) {
 
       <div className={s.layout}>
         <div className={s.stack}>
-          <section className={c.panel}>
-            <div className={c.panelHead}>
-              <h2 className={c.panelTitle}>Top menu</h2>
-            </div>
-            <div className={c.panelBody}>{listEditor("main", 5, "Add a link")}</div>
-          </section>
-
-          <section className={c.panel}>
-            <div className={c.panelHead}>
-              <h2 className={c.panelTitle}>Menu button</h2>
-            </div>
-            <div className={c.panelBody}>
-              <label className={s.check}>
-                <input
-                  type="checkbox"
-                  checked={menus.button !== null}
-                  onChange={(e) =>
-                    setMenus((m) => ({
-                      ...m,
-                      button: e.target.checked ? (m.button ?? emptyLink()) : null,
-                    }))
-                  }
-                />
-                Show a highlighted button at the end of the menu
-              </label>
-              {menus.button && (
-                <div
-                  className={s.row}
-                  style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)" }}
-                >
-                  <LinkInputs
-                    link={menus.button}
-                    path={["button"]}
-                    errors={errors}
-                    onChange={(l) => setMenus((m) => ({ ...m, button: l }))}
-                    withLabels
-                  />
+          {topMenu && (
+            <>
+              <section className={c.panel}>
+                <div className={c.panelHead}>
+                  <h2 className={c.panelTitle}>Top menu</h2>
                 </div>
-              )}
-            </div>
-          </section>
+                <div className={c.panelBody}>{listEditor("main", 5, "Add a link")}</div>
+              </section>
+
+              <section className={c.panel}>
+                <div className={c.panelHead}>
+                  <h2 className={c.panelTitle}>Menu button</h2>
+                </div>
+                <div className={c.panelBody}>
+                  <label className={s.check}>
+                    <input
+                      type="checkbox"
+                      checked={menus.button !== null}
+                      onChange={(e) =>
+                        setMenus((m) => ({
+                          ...m,
+                          button: e.target.checked ? (m.button ?? emptyLink()) : null,
+                        }))
+                      }
+                    />
+                    Show a highlighted button at the end of the menu
+                  </label>
+                  {menus.button && (
+                    <div
+                      className={s.row}
+                      style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)" }}
+                    >
+                      <LinkInputs
+                        link={menus.button}
+                        path={["button"]}
+                        errors={errors}
+                        onChange={(l) => setMenus((m) => ({ ...m, button: l }))}
+                        withLabels
+                      />
+                    </div>
+                  )}
+                </div>
+              </section>
+            </>
+          )}
 
           <section className={c.panel}>
             <div className={c.panelHead}>
@@ -256,13 +263,15 @@ export function MenusEditor(props: MenusEditorProps) {
 
         <aside className={s.sketch} aria-label="How it looks">
           <span className={c.label}>How it looks</span>
-          <div className={s.bar}>
-            <span className={s.mark}>1880.</span>
-            {menus.main.map((l, i) => (
-              <span key={i}>{l.label || "…"}</span>
-            ))}
-            {menus.button && <span className={s.barCta}>{menus.button.label || "…"}</span>}
-          </div>
+          {topMenu && (
+            <div className={s.bar}>
+              <span className={s.mark}>1880.</span>
+              {menus.main.map((l, i) => (
+                <span key={i}>{l.label || "…"}</span>
+              ))}
+              {menus.button && <span className={s.barCta}>{menus.button.label || "…"}</span>}
+            </div>
+          )}
           <div className={s.foot}>
             <span className={s.mark}>1880.</span>
             {menus.footer.map((l, i) => (
@@ -273,8 +282,8 @@ export function MenusEditor(props: MenusEditorProps) {
             {menus.showEmail && <span className={s.muted}>{props.email}</span>}
           </div>
           <p className={c.hint}>
-            A sketch: the site uses its own fonts and spacing. On phones, the menu opens from a
-            button.
+            A sketch: the site uses its own fonts and spacing.
+            {topMenu && " On phones, the menu opens from a button."}
           </p>
         </aside>
       </div>
