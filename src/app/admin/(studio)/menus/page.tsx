@@ -9,15 +9,15 @@ import { site } from "@/site/content";
 import { BUILT_IN_MENUS } from "@/site/menus";
 import { saveMenus } from "./actions";
 
-export const metadata = { title: "Menus and footer" };
+export const metadata = { title: "Footer" };
 
 export default function MenusPage() {
   return (
     <>
       <PageHeader
         pretitle="1880 Studio"
-        title="Menus and footer"
-        description="The links at the top of every page, and in the footer. Saving publishes them straight away."
+        title="Footer"
+        description="The links in the footer of every page. Saving publishes them straight away."
       />
       <Suspense
         fallback={
@@ -55,6 +55,7 @@ async function Editor() {
       suggestions={sugg}
       email={site.email}
       viewSiteHref="/"
+      topMenu={false}
       save={saveMenus}
     />
   );

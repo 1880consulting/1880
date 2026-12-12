@@ -10,7 +10,7 @@
   position: relative;
   z-index: 2;
   --wrap-gap: 32px;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 160px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
   padding-bottom: clamp(180px, 30vw, 380px);
 }
 
@@ -66,23 +66,12 @@
   }
 }
 
-/* Hairline + giant mark */
+/* Giant mark */
 .art {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-}
-
-.line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(env(safe-area-inset-top, 0px) + 112px);
-  height: 1px;
-  background: rgba(255, 255, 255, 0.14);
-  transform-origin: left;
-  animation: draw 1.8s var(--ease-slow) 0.1s both;
 }
 
 .mark {
@@ -111,15 +100,6 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: dotIn 1.2s var(--ease-slow) 1.9s both;
-}
-
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 
 @keyframes markRise {
@@ -168,14 +148,13 @@
   }
 
   .inner {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 128px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .word,
   .cta,
-  .line,
   .digits,
   .dot {
     animation: none;

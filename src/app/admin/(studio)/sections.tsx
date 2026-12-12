@@ -38,7 +38,7 @@ export const SECTIONS = {
     icon: <IconInbox {...icon} />,
   },
   menus: {
-    label: "Menus and footer",
+    label: "Footer",
     icon: <IconMenu2 {...icon} />,
   },
   clients: {

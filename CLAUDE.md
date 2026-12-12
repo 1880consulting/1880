@@ -26,7 +26,7 @@ Read `docs/PLAN.md` first. It is the source of truth for architecture, decisions
   - Studio's Overview and Activity pages read the activity log through `src/app/admin/(studio)/_activity/activity.ts`, which turns records into sentences. A new `audit()` action needs a line there, or it shows as its raw name.
   - The editor autosaves (PLAN D50): `saveDraft` / `saveDocumentDraft` with `autosave: true` replace the previous autosave by the same person within 10 minutes. Never prune anything else from history.
   - Shared draft previews live at `/preview/<token>` (`src/cms/content/preview-links.ts`, route group `src/app/(shared)/`). That group must never load analytics: the address is the secret.
-  - Menus and footer come from `getMenus()` in `src/site/menus.ts` (setting `site.menus`, cache tag `site:menus`). Links are checked by `isSafeHref` in `src/cms/menus/schema.ts`; reuse it for any editor-entered link.
+  - The public site has no top menu (PLAN D54): it's one scrolling page. The footer comes from `getMenus()` in `src/site/menus.ts` (setting `site.menus`, cache tag `site:menus`); its `main`/`button` fields are kept but unused. Links are checked by `isSafeHref` in `src/cms/menus/schema.ts`; reuse it for any editor-entered link.
   - An image field is a string holding a media id, marked `.meta({ media: true })`. The editor shows a picker for it, publishing checks the image exists and has alt text, and blocks get its details from `context.media[id]`. Render images with `src/site/ui/Picture.tsx` (AVIF + WebP, every size, focal point), not `next/image` (its optimizer writes to disk).
 - **Client isolation:** the client comes from the URL and is checked against the signed-in person's memberships on the server. Portal pages read data only through `src/lib/portal/`, which filters every query by `tenant_id`. "Unknown client" and "not your client" return the same Not found page. Show no client names or logos before sign-in. Host-only cookies only (never `.1880.io`). Portal responses are `noindex` and `Cache-Control: private`.
   - How it's wired: `proxy.ts` calls `portalGate()` (`src/lib/portal/gate.ts`) before any page under a client renders (no session → sign-in, not a member → the 404). Pages and actions then call `requireClientArea(slug)` from `src/lib/portal/auth.ts`. Studio manages clients through `src/lib/portal/manage.ts`. `src/lib/portal/isolation.test.ts` must keep passing; extend it for every new kind of client data (documents, files).
@@ -44,6 +44,7 @@ Read `docs/PLAN.md` first. It is the source of truth for architecture, decisions
 ## Working with Drew
 - Drew is a fast-learning beginner who vibe-codes. Explain what you did in plain language, make the changes yourself, test them, report briefly.
 - Ask before anything irreversible: DNS changes, creating or deleting hosting resources, sending real emails to clients.
+- Small changes (copy, styling, removing a section, small fixes): open the pull request and merge it yourself once CI and the required checks (`npm run audit` for public-site changes) pass, then tell Drew. Ask first for anything large, risky or hard to undo (schema changes, auth, client data, hosting).
 
 ## When the plan changes
 Update `docs/PLAN.md` in the same PR: add to "Decisions so far" and remove answered items from "Open questions".

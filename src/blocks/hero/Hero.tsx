@@ -31,7 +31,6 @@ export function Hero({ block }: { block: HeroBlock }) {
   return (
     <section id="top" data-tone="ink" className={`${section.section} ${styles.hero}`}>
       <div className={styles.art} aria-hidden>
-        <span className={styles.line} />
         <div className={styles.mark}>
           <svg viewBox={LOGO_VIEWBOX}>
             <g className={styles.digits}>

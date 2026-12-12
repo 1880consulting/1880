@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/site/chrome/SiteFooter";
-import { SiteNav } from "@/site/chrome/SiteNav";
 import { site } from "@/site/content";
 import { getMenus } from "@/site/menus";
 import { measurementId } from "@/site/analytics";
@@ -23,7 +22,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <div data-site className={`${libreBodoni.variable} ${libreBodoniExt.variable}`}>
       <FontKit />
-      <SiteNav links={menus.main} cta={menus.button} />
       <main id="main">{children}</main>
       {gaId && <GoogleAnalytics id={gaId} />}
       <SiteFooter links={menus.footer} email={menus.showEmail ? site.email : null} />

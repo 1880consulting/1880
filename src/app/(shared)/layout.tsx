@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { requireSurface } from "@/lib/site-role";
 import { SiteFooter } from "@/site/chrome/SiteFooter";
-import { SiteNav } from "@/site/chrome/SiteNav";
 import { site } from "@/site/content";
 import { FontKit } from "@/site/FontKit";
 import { libreBodoni, libreBodoniExt } from "@/site/fonts";
@@ -17,9 +16,7 @@ export default async function SharedLayout({ children }: { children: React.React
   return (
     <div data-site className={`${libreBodoni.variable} ${libreBodoniExt.variable}`}>
       <FontKit />
-      <Suspense>
-        <SiteNav links={menus.main} cta={menus.button} />
-      </Suspense>
+      <Suspense></Suspense>
       <main id="main">{children}</main>
       <SiteFooter links={menus.footer} email={menus.showEmail ? site.email : null} />
     </div>
