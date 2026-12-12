@@ -25,9 +25,9 @@ export const site: SiteSettings = {
   email: "inquiries@1880consulting.com",
   nav: [
     { label: "What we do", href: "/#what-we-do" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact Us", href: "/#contact" },
   ],
-  cta: { label: "Send Message.", href: "/contact" },
+  cta: { label: "Send Message.", href: "/#contact" },
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/1880-consulting" },
     { label: "Instagram", href: "https://www.instagram.com/1880consulting" },
@@ -87,16 +87,7 @@ export const home: PageContent = {
       anchor: "contact",
       title: "Contact Us",
       body: "We love talking strategy. Send us a message if you’d like to strategize together.",
-      button: { label: "Send Message.", href: "/contact" },
       showEmail: true,
     },
   ],
-};
-
-export const contactPage = {
-  title: "Contact",
-  heading: "Contact Us",
-  intro: "We love talking strategy. Send us a message if you’d like to strategize together.",
-  description:
-    "We love talking strategy. Send 1880 a message if you’d like to strategize together.",
 };

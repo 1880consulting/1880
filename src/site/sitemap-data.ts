@@ -50,5 +50,4 @@ export const FIXED_PAGES = [
     title: "Services",
     summary: "Strategic marketing and communications for growth-stage government contractors.",
   },
-  { path: "/contact", title: "Contact", summary: "Send 1880 a message." },
 ];
