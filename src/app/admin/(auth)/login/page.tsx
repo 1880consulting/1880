@@ -9,7 +9,8 @@ export const metadata = { title: "Sign in" };
 export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
   return (
     <AuthCard title="Sign in" lead="Welcome back to 1880 Studio.">
-      <Suspense>
+      {/* The form shows in the first frame too, so nothing moves when the real one streams in. */}
+      <Suspense fallback={<LoginForm />}>
         <Form searchParams={searchParams} />
       </Suspense>
     </AuthCard>
