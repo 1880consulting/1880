@@ -97,6 +97,10 @@ export async function setPassword(userId: string, password: string): Promise<voi
 
 // ---- Sessions ----
 
+/** Tokens are 43 characters of base64url; anything else (wrong type, huge) can't match. */
+const isTokenShaped = (token: unknown): token is string =>
+  typeof token === "string" && token.length > 0 && token.length <= 100;
+
 /** Signs someone in. Returns the cookie value; only its hash is stored. */
 export async function createSession(userId: string): Promise<{ token: string; expiresAt: Date }> {
   const token = newToken();
@@ -113,6 +117,7 @@ export async function createSession(userId: string): Promise<{ token: string; ex
 
 /** The person behind a session cookie, if the session is current and their access is active. */
 export async function getSessionStaff(token: string): Promise<Staff | null> {
+  if (!isTokenShaped(token)) return null;
   const [row] = await db()
     .select({ user: users })
     .from(sessions)
@@ -170,6 +175,7 @@ export async function peekToken(
   token: string,
   purposes: TokenPurpose[],
 ): Promise<{ user: StaffUserRow; purpose: TokenPurpose } | null> {
+  if (!isTokenShaped(token)) return null;
   const [row] = await db()
     .select({ user: users, purpose: tokens.purpose })
     .from(tokens)

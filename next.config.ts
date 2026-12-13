@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // Don't advertise the framework in an X-Powered-By header.
   poweredByHeader: false,
+  // The site renders images with src/site/ui/Picture.tsx, never next/image,
+  // whose optimizer writes to disk at runtime (Hostinger wipes it) and would
+  // let anyone make the server resize images. Turned off, /_next/image is a 404.
+  images: { unoptimized: true },
   cacheComponents: true,
   partialPrefetching: true,
   // Public pages are cached on the server and refreshed the moment something is

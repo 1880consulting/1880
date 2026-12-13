@@ -84,6 +84,17 @@ export function frameContext(
   return { frames: "none" };
 }
 
+/**
+ * Pages on 1880.io's host that are private: Studio and shared draft previews
+ * (every portal page is private too; proxy.ts adds that by host). They're never
+ * indexed or stored, and never load analytics.
+ */
+export function isPrivatePath(pathname: string): boolean {
+  return (
+    pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/preview/")
+  );
+}
+
 export function interactivePagePolicy(): string {
   const a = INTERACTIVE_ALLOWED;
   return [

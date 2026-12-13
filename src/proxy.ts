@@ -3,7 +3,7 @@ import { SESSION_COOKIE, STUDIO_PATH_HEADER } from "@/cms/staff/cookie";
 import { parsePortalSubdomain, parseSiteRole, routeRequest, surfaceForHost } from "@/lib/routing";
 import { PORTAL_COOKIE } from "@/lib/portal/cookie";
 import { documentIdIn, portalGate } from "@/lib/portal/gate";
-import { frameContext, securityHeaders } from "@/lib/security-headers";
+import { frameContext, isPrivatePath, securityHeaders } from "@/lib/security-headers";
 import { siteUrlSetting } from "@/lib/site-url";
 import { resolvePreviewToken } from "@/cms/content/preview-links";
 import { setupAvailable } from "@/cms/staff/setup";
@@ -24,19 +24,17 @@ export async function proxy(request: NextRequest) {
   const proto = request.headers.get("x-forwarded-proto");
 
   // Security headers on every response, redirects included (src/lib/security-headers.ts).
-  // Studio and portal pages are private: never indexed, never stored by a browser or CDN.
+  // Studio, the hub and shared draft previews are private: never indexed, never
+  // stored by a browser or CDN.
+  const isPrivate = isPortal || isPrivatePath(url.pathname);
   const headers = securityHeaders({
     https: proto === "https" || url.protocol === "https:",
     dev: process.env.NODE_ENV === "development",
-    // Studio, the hub and shared draft previews are private: never indexed, never stored.
-    private:
-      isPortal ||
-      url.pathname === "/admin" ||
-      url.pathname.startsWith("/admin/") ||
-      url.pathname.startsWith("/preview/"),
+    private: isPrivate,
     noindex: process.env.SITE_INDEXING === "off",
-    // Only the public site loads analytics; Studio and the portal never do.
-    analytics: isPortal ? null : analyticsSources(),
+    // Only the public site loads analytics. Studio, the portal and shared
+    // previews never do, so their policy doesn't allow Google's addresses either.
+    analytics: isPrivate ? null : analyticsSources(),
     fontKit: adobeFontsKit() !== null,
     ...frameContext(url.pathname, isPortal ? "portal" : "public"),
   });
