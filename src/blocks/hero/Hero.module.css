@@ -1,168 +1,80 @@
+/*
+ * The Home cover (dark plate). Type sits low on the page, like a magazine
+ * cover: label, display statement, then a hairline with the subhead and the
+ * button beneath it. Nothing in the background, nothing animated but one fade.
+ */
 .hero {
-  overflow: hidden;
-  min-height: max(720px, 100svh);
+  min-height: max(640px, 100svh);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 .inner {
-  position: relative;
-  z-index: 2;
-  --wrap-gap: 32px;
+  --wrap-gap: clamp(40px, 5vw, 72px);
   padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
-  padding-bottom: clamp(180px, 30vw, 380px);
+  padding-bottom: clamp(56px, 8vw, 112px);
 }
 
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Display statement: 72-120px on desktop, about a third smaller on phones. */
 .title {
   margin: 0;
-  font-size: 72px;
+  font-size: clamp(48px, 1.75rem + 5.5vw, 116px);
   line-height: 1;
   font-weight: 400;
-  letter-spacing: -0.01em;
-  max-width: 12em;
+  letter-spacing: -0.015em;
+  max-width: 11em;
   text-wrap: balance;
 }
 
+/* Subhead and button under a hairline. */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-hairline);
+  animation: follow 0.9s var(--ease-slow) 0.25s both;
+}
+
 .sub {
-  margin: 0;
-  font-size: 24px;
-  line-height: 32px;
-  color: var(--color-muted);
-  max-width: var(--measure);
-  text-wrap: pretty;
+  flex: 0 1 34em;
 }
 
 .cta {
-  margin-top: 16px;
-  animation: lateIn 1.4s var(--ease-slow) 1.8s both;
+  flex: none;
 }
 
-/* Word-by-word rise */
-.word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(24px);
-  filter: blur(8px);
-  animation: wordIn 1.4s var(--ease-slow) both;
-}
-
-@keyframes wordIn {
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-
-@keyframes lateIn {
+@keyframes follow {
   from {
     opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Giant mark */
-.art {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.mark {
-  position: absolute;
-  left: max(32px, env(safe-area-inset-left, 0px));
-  right: max(32px, env(safe-area-inset-right, 0px));
-  bottom: 0;
-}
-
-.mark svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: translateY(30%);
-  overflow: visible;
-}
-
-.digits {
-  fill: #fff;
-  opacity: 0.08;
-  animation: markRise 2.4s var(--ease-slow) 0.2s both;
-}
-
-.dot {
-  fill: #fff;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: dotIn 1.2s var(--ease-slow) 1.9s both;
-}
-
-@keyframes markRise {
-  from {
-    opacity: 0;
-    transform: translateY(80px);
-  }
-  to {
-    opacity: 0.08;
-    transform: none;
-  }
-}
-
-@keyframes dotIn {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (max-width: 900px) {
-  .title {
-    font-size: 60px;
-  }
-}
-
-@media (max-width: 720px) {
-  .mark {
-    left: 16px;
-    right: 16px;
   }
 }
 
 @media (max-width: 560px) {
-  .title {
-    font-size: 48px;
-  }
-
-  .sub {
-    font-size: 20px;
-    line-height: 28px;
-  }
-
   .inner {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 96px);
+  }
+
+  .head {
+    gap: 20px;
+  }
+
+  .foot {
+    padding-top: 24px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .word,
-  .cta,
-  .digits,
-  .dot {
+  .foot {
     animation: none;
-  }
-
-  .word {
-    opacity: 1;
-    transform: none;
-    filter: none;
   }
 }

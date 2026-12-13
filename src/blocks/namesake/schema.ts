@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defineBlock } from "@/cms/content/types";
 
-/** The story band: the giant "1880." mark, a lead statement, and a short close. */
+/** The story spread: the "1880." logotype, a lead statement, and a short close. */
 export const namesakeSchema = z.object({
   type: z.literal("namesake"),
   lead: z.string().min(1).max(200).meta({ title: "Story", multiline: true }),
@@ -14,7 +14,7 @@ export type NamesakeBlock = z.infer<typeof namesakeSchema>;
 export const namesakeBlock = defineBlock({
   type: "namesake",
   label: "1880 story",
-  description: "The giant 1880. mark on gray, with a short story beneath.",
+  description: "The 1880. logotype on white, with the story beside it.",
   schema: namesakeSchema,
   defaults: { lead: "1880 is named for the year…" },
 });

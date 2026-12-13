@@ -1,6 +1,6 @@
 .figure {
   margin: 0;
-  /* Clears the floating nav when an image is a page's first section. */
+  /* Clears the top of the screen when an image is a page's first section. */
   padding-block: 112px 64px;
 }
 
@@ -20,21 +20,21 @@
   object-fit: cover;
 }
 
+/*
+ * Caption: small Haas under a band-gray hairline, in the page's text column
+ * for both layouts, so captions line up down the page.
+ */
 .caption {
+  display: block;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid var(--color-rule);
-  font-size: 14px;
-  line-height: 20px;
+  border-top: 1px solid var(--color-band);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--color-muted);
   max-width: var(--measure);
-}
-
-.full .caption {
-  max-width: calc(var(--max-width) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  border-top: 0;
+  text-wrap: pretty;
 }
 
 .missing {

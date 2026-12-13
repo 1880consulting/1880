@@ -118,6 +118,13 @@
   text-wrap: balance;
 }
 
+/* Long caps words ("COMMUNICATIONS.") must fit a phone's line without breaking. */
+@media (max-width: 560px) {
+  .display {
+    font-size: max(26px, 8.2vw);
+  }
+}
+
 /*
  * Oversized numeral (section V): a giant Bodoni figure in band gray, used as a
  * list marker (01, 02, 03). Decoration: mark it aria-hidden.

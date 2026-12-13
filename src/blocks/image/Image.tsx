@@ -45,13 +45,8 @@ export function ImageSection({
           </div>
         )}
         {block.caption && (
-          <figcaption className={full ? styles.caption : `${section.wrap}`}>
-            <span
-              className={full ? undefined : styles.caption}
-              style={full ? undefined : { display: "block" }}
-            >
-              {block.caption}
-            </span>
+          <figcaption className={section.wrap}>
+            <span className={styles.caption}>{block.caption}</span>
           </figcaption>
         )}
       </figure>

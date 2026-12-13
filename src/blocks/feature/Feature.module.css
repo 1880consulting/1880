@@ -1,16 +1,38 @@
+/*
+ * Editorial spread: the sentence runs across the page; a full-width hairline
+ * divides it from the supporting copy, which sits in the right-hand column.
+ */
 .inner {
-  --wrap-gap: 64px;
+  --wrap-gap: clamp(48px, 6vw, 88px);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(36px, 1.5rem + 2.6vw, 64px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  max-width: 16em;
+  text-wrap: balance;
 }
 
 .detail {
-  align-self: flex-end;
-  width: min(100%, 58%);
-  padding-top: 24px;
-  border-top: 2px solid var(--color-ink);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 28px;
+}
+
+.detail hr {
+  grid-column: 1 / -1;
+}
+
+.detail p {
+  grid-column: 7 / -1;
 }
 
 @media (max-width: 900px) {
-  .detail {
-    width: 100%;
+  .detail p {
+    grid-column: 1 / -1;
   }
 }
