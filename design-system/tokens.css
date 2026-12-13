@@ -41,8 +41,17 @@
   --color-ink: #231f20;
   --color-muted: #595959;
   --color-faint: rgba(35, 31, 32, 0.22);
-  --color-rule: #d9d9d9;
+  --color-rule: #e8e8e8;
   --color-rule-strong: #767676;
+
+  /*
+   * Website Design Guide (Nov 2026), section IV: ink #231F20, paper #FFFFFF,
+   * band gray #E8E8E8. Band gray is decoration only (the gray band, oversized
+   * numerals, light hairlines), never for text. Subordinate text is
+   * --color-muted (#595959), nothing lighter. Hairlines are ink or band gray.
+   */
+  --color-band: #e8e8e8;
+  --color-hairline: #231f20;
 
   /* LTC Bodoni 175 stays first for when a web license is in place (PLAN D17). */
   --font-serif:
@@ -62,6 +71,10 @@
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /* Body 18-20px at 1.6 (Design Guide, section III). */
+  --text-body: 19px;
+  --leading-body: 1.6;
+
   --max-width: 1200px;
   --measure: 680px;
   --gutter: 32px;
@@ -70,6 +83,7 @@
 @media (max-width: 720px) {
   :root {
     --gutter: 16px;
+    --text-body: 17px;
   }
 }
 
@@ -100,4 +114,6 @@
   --color-faint: rgba(255, 255, 255, 0.22);
   --color-rule: #403b3c;
   --color-rule-strong: #8c8889;
+  --color-band: #3a3536;
+  --color-hairline: #ffffff;
 }
