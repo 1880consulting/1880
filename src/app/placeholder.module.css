@@ -59,3 +59,8 @@
     margin: 20px 0 24px;
   }
 }
+
+/* The error page's "Try again" button. */
+.actions {
+  margin: 40px 0 0;
+}
