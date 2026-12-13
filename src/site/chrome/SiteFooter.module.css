@@ -1,27 +1,54 @@
+/*
+ * The folio: on paper, an ink hairline across the text column, the lead-in and
+ * links at the left, the logotype at the right. Nothing here moves.
+ *
+ * Logotype clear space (section II): at least the height of its "0" on every
+ * side. The mark is about 0.39 times as tall as it is wide, so at 104px wide
+ * the "0" is about 41px: the gaps around it below are all 48px or more.
+ */
 .footer {
-  background: var(--color-sunken);
+  padding-top: 72px;
+  padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
 }
 
-.inner {
-  --wrap-direction: row;
-  --wrap-wrap: wrap;
-  --wrap-justify: space-between;
-  --wrap-align: center;
-  --wrap-gap: 24px;
-  padding-block: 48px;
+.folio {
+  --logo-width: 104px;
+  --logo-space: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--logo-space);
+  border-top: 1px solid var(--color-hairline);
+  padding-top: 24px;
 }
 
-.logo {
-  display: block;
-  width: 120px;
-  line-height: 0;
-  color: var(--color-charcoal);
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
 }
 
-.logo svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-ink);
+}
+
+.lead strong {
+  font-weight: 700;
+}
+
+.caption {
+  color: var(--color-muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 40px;
 }
 
 .links {
@@ -30,24 +57,73 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  align-items: center;
+  gap: 8px 28px;
 }
 
 .links a {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--color-charcoal);
-  text-underline-offset: 4px;
+  display: inline-block;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-decoration: none;
+  text-underline-offset: 5px;
   text-decoration-thickness: 1px;
 }
 
-.links a:hover {
-  text-decoration-color: transparent;
+.links a:hover,
+.links a:focus-visible {
+  text-decoration-line: underline;
 }
 
 .mail {
-  font-size: 14px;
-  line-height: 20px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 16px;
   color: var(--color-muted);
+}
+
+/* The mark: black on white, never faded, with its clear space kept above it. */
+.logo {
+  display: block;
+  width: var(--logo-width);
+  margin-top: var(--logo-space);
+  line-height: 0;
+  color: var(--color-ink);
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .footer {
+    padding-top: 56px;
+  }
+
+  .folio {
+    --logo-width: 80px;
+    --logo-space: 36px;
+    padding-top: 20px;
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Too narrow for two columns: the mark drops below, still signing bottom right. */
+@media (max-width: 340px) {
+  .folio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logo {
+    justify-self: end;
+  }
 }

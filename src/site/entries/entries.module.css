@@ -1,18 +1,30 @@
-/* Case studies and services: listings and detail pages, in the 1880 look. */
+/*
+ * Case studies and services: listings and detail pages, set like a magazine's
+ * department pages. Paper only (the home page keeps the two ink plates), an
+ * ink hairline under each page's header, band-gray hairlines between rows.
+ */
 
+/* ---- Page header ---- */
 .header {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 120px);
-  padding-bottom: 96px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 112px);
 }
 
 .headerInner {
-  --wrap-gap: 24px;
+  --wrap-gap: 28px;
 }
 
-.title {
-  margin: 0;
-  font-size: 72px;
+/* A listing's title: a short display headline ("CASE STUDIES."). */
+h1.pageTitle {
+  font-size: clamp(40px, 1.6rem + 4.4vw, 96px);
   line-height: 1;
+  margin-top: 4px;
+}
+
+/* An entry's title: Bodoni, sentence case (titles here can run long). */
+.title {
+  margin: 4px 0 0;
+  font-size: 72px;
+  line-height: 1.02;
   font-weight: 400;
   letter-spacing: -0.01em;
   max-width: 14em;
@@ -21,16 +33,20 @@
 
 .summary {
   margin: 0;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 22px;
+  line-height: 1.5;
   color: var(--color-muted);
   max-width: var(--measure);
   text-wrap: pretty;
 }
 
+.headerRule {
+  margin-top: 36px;
+}
+
 .tags {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -39,17 +55,24 @@
 
 .tag {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 7px 12px;
   border: 1px solid var(--color-rule-strong);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--color-ink);
   text-decoration: none;
-  transition: border-color 0.7s var(--ease);
+  transition: border-color 0.2s var(--ease);
 }
 
 a.tag:hover {
   border-color: var(--color-ink);
+}
+
+.coverFrame {
+  margin-top: 56px;
 }
 
 .cover {
@@ -60,6 +83,16 @@ a.tag:hover {
   object-fit: cover;
 }
 
+/* ---- Bands below the header ---- */
+.band {
+  padding-block: 88px;
+}
+
+.bandInner {
+  --wrap-gap: 48px;
+}
+
+/* ---- Results: oversized numerals as list markers ---- */
 .results {
   list-style: none;
   margin: 0;
@@ -67,26 +100,30 @@ a.tag:hover {
   border-top: 1px solid var(--color-rule);
 }
 
-.results li {
-  padding-block: 24px;
+.result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: baseline;
+  padding-block: 32px;
   border-bottom: 1px solid var(--color-rule);
-  font-size: 36px;
-  line-height: 40px;
 }
 
-.band {
-  padding-block: 96px;
+.result .numeral,
+.serviceRow .numeral {
+  width: 1.3em;
+  font-size: clamp(40px, 1.5rem + 3.4vw, 88px);
 }
 
-.bandInner {
-  --wrap-gap: 48px;
+.resultText {
+  font-size: 32px;
+  line-height: 1.25;
+  max-width: 24em;
+  text-wrap: pretty;
 }
 
 .back {
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--color-ink);
-  text-underline-offset: 4px;
+  padding-block: 88px;
 }
 
 /* ---- Listing: filter + cards ---- */
@@ -97,19 +134,28 @@ a.tag:hover {
 }
 
 .filter {
-  padding: 8px 14px;
+  padding: 9px 14px;
   border: 1px solid var(--color-rule-strong);
+  border-radius: 0;
   background: transparent;
   color: var(--color-ink);
-  font: 600 14px/20px var(--font-sans);
+  font: 500 12px/16px var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
-    background-color 0.7s var(--ease),
-    color 0.7s var(--ease);
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.filter:hover {
+  border-color: var(--color-ink);
 }
 
 .filter[aria-pressed="true"] {
   background: var(--color-ink);
+  border-color: var(--color-ink);
   color: var(--color-surface);
 }
 
@@ -124,22 +170,29 @@ a.tag:hover {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px 32px;
+  gap: 72px 32px;
 }
 
 @media (max-width: 720px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 56px;
   }
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   color: var(--color-ink);
   text-decoration: none;
+}
+
+.cardMedia {
+  overflow: hidden;
+  background: var(--color-band);
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
 }
 
 .cardImage {
@@ -148,23 +201,12 @@ a.tag:hover {
   aspect-ratio: 4 / 3;
   height: auto;
   object-fit: cover;
-  transition: transform 0.7s var(--ease);
-}
-
-.cardMedia {
-  overflow: hidden;
-  background: var(--color-sunken);
-  aspect-ratio: 4 / 3;
-}
-
-.card:hover .cardImage {
-  transform: scale(1.02);
 }
 
 .cardTitle {
   margin: 0;
   font-size: 30px;
-  line-height: 36px;
+  line-height: 1.2;
   font-weight: 400;
   text-wrap: balance;
 }
@@ -179,7 +221,8 @@ a.tag:hover {
   margin: 0;
   color: var(--color-muted);
   font-size: 18px;
-  line-height: 28px;
+  line-height: 1.55;
+  max-width: 36em;
 }
 
 /* ---- Services listing ---- */
@@ -192,72 +235,111 @@ a.tag:hover {
 
 .serviceRow {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 40px;
+  row-gap: 12px;
   align-items: baseline;
-  padding-block: 32px;
+  padding-block: 36px;
   border-bottom: 1px solid var(--color-rule);
   color: var(--color-ink);
   text-decoration: none;
-  transition: padding-left 0.7s var(--ease);
-}
-
-.serviceRow:hover {
-  padding-left: 24px;
 }
 
 .serviceName {
-  font-size: 48px;
-  line-height: 1;
+  font-size: 40px;
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
+.serviceRow:hover .serviceName {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
+}
+
+/* Nothing published yet: a quiet line under the header's hairline. */
 .empty {
-  font-size: 24px;
-  line-height: 32px;
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   color: var(--color-muted);
+  max-width: var(--measure);
+}
+
+/* Keeps a short page (an empty listing) from leaving the folio mid-screen. */
+.fill {
+  min-height: max(200px, 28svh);
 }
 
 @media (max-width: 900px) {
   .title {
-    font-size: 60px;
+    font-size: 56px;
   }
 
   .serviceRow {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .serviceRow .cardSummary {
+    grid-column: 2;
   }
 
   .serviceName {
-    font-size: 36px;
-    line-height: 40px;
+    font-size: 32px;
+  }
+
+  .resultText {
+    font-size: 26px;
   }
 }
 
 @media (max-width: 560px) {
+  .header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
+  }
+
   .title {
-    font-size: 48px;
+    font-size: 44px;
   }
 
   .summary {
-    font-size: 20px;
-    line-height: 28px;
+    font-size: 19px;
   }
 
-  .results li {
-    font-size: 24px;
-    line-height: 32px;
+  .headerRule {
+    margin-top: 20px;
   }
 
-  .header {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
+  .band {
+    padding-block: 64px;
+  }
+
+  .result,
+  .serviceRow {
+    column-gap: 20px;
+    padding-block: 28px;
+  }
+
+  .resultText {
+    font-size: 22px;
+  }
+
+  .serviceName {
+    font-size: 26px;
+  }
+
+  .back {
+    padding-block: 64px;
+  }
+
+  .coverFrame {
+    margin-top: 40px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tag,
-  .filter,
-  .cardImage,
-  .serviceRow {
+  .filter {
     transition: none;
   }
 }

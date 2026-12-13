@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { MediaInfo } from "@/cms/media/types";
 import section from "../section.module.css";
 import { Picture } from "../ui/Picture";
+import { label } from "../ui/text";
 import type { ListedEntry } from "../pages";
 import type { WorkFields } from "../collections";
 import s from "./entries.module.css";
@@ -31,7 +32,7 @@ export function WorkCard({
           />
         )}
       </div>
-      {f.client && <p className={section.eyebrow}>{f.client}</p>}
+      {f.client && <p className={section.eyebrow}>{label(f.client)}</p>}
       <h2 className={s.cardTitle}>{entry.doc.title}</h2>
       {f.summary && <p className={s.cardSummary}>{f.summary}</p>}
     </Link>
