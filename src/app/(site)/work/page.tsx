@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ListingHeader } from "@/site/entries/ListingHeader";
 import { WorkFilter } from "@/site/entries/WorkFilter";
 import s from "@/site/entries/entries.module.css";
 import { getPublishedList } from "@/site/pages";
@@ -18,16 +19,14 @@ export default async function WorkPage() {
   ]);
   return (
     <>
-      <section data-tone="ink" className={`${section.section} ${s.header}`}>
-        <div className={`${section.wrap} ${s.headerInner}`}>
-          <p className={section.eyebrow}>{"// Our work"}</p>
-          <h1 className={s.title}>Case studies</h1>
-          <p className={s.summary}>
-            How 1880 helps growth-stage government contractors tell their stories and grow.
-          </p>
-        </div>
-      </section>
-      <section className={`${section.section} ${s.band}`}>
+      <ListingHeader
+        eyebrow="Our work"
+        title="Case studies"
+        summary="How 1880 helps growth-stage government contractors tell their stories and grow."
+      />
+      <section
+        className={`${section.section} ${s.band} ${work.entries.length === 0 ? s.fill : ""}`}
+      >
         <div className={`${section.wrap} ${s.bandInner}`}>
           {work.entries.length === 0 ? (
             <p className={s.empty}>Case studies are on their way.</p>

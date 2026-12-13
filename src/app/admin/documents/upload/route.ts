@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { z } from "zod";
 import { audit } from "@/cms/audit";
 import { currentStaff } from "@/cms/auth";
+import { uploadRefusal } from "@/cms/upload-guard";
 import { addDocumentFile, DocumentFileError, MAX_DOCUMENT_FILE_MB } from "@/lib/portal/documents";
 
 /**
@@ -13,13 +14,14 @@ import { addDocumentFile, DocumentFileError, MAX_DOCUMENT_FILE_MB } from "@/lib/
  */
 export async function POST(request: Request) {
   await connection();
+  // Repeats proxy.ts's rules (this address skips it): Studio's host only.
+  const refusal = uploadRefusal(request.headers);
+  if (refusal === "not-found") return json({ error: "Not found." }, 404);
   const staff = await currentStaff();
   if (!staff) return json({ error: "Your session ended. Sign in again." }, 401);
 
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (!origin || !host || new URL(origin).host !== host)
-    return json({ error: "Upload refused." }, 403);
+  // Only Studio's own pages may upload (no other site can make your browser do it).
+  if (refusal === "forbidden") return json({ error: "Upload refused." }, 403);
 
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > MAX_DOCUMENT_FILE_MB * 1024 * 1024 + 64 * 1024)

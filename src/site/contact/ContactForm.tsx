@@ -66,7 +66,7 @@ export function ContactForm({ action, email }: { action: Action; email: string }
         <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <Button type="submit" arrow disabled={pending} className={styles.submit}>
-        {pending ? "Sending…" : "Send Message."}
+        {pending ? "Sending…" : "Send message"}
       </Button>
       {state.status === "unavailable" && (
         <p className={styles.message} role="alert">

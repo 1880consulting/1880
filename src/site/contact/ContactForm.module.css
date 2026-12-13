@@ -1,33 +1,41 @@
+/*
+ * The contact form, set on the closing ink plate (or on paper): letterspaced
+ * Haas caps for labels, hairline fields, body-scale text inside them.
+ */
 .form {
   width: 100%;
   max-width: var(--measure);
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .label {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--color-ink);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
+/* Field borders are --color-rule-strong: above 3:1 against paper and ink. */
 .input {
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 28px;
+  font-size: var(--text-body);
+  line-height: 1.5;
   color: var(--color-ink);
+  caret-color: var(--color-ink);
   background: transparent;
   border: 1px solid var(--color-rule-strong);
   border-radius: 0;
   padding: 12px 16px;
-  transition: border-color 0.7s var(--ease);
+  transition: border-color 0.2s var(--ease);
 }
 
 .input:hover,
@@ -40,6 +48,12 @@
   outline-offset: 2px;
 }
 
+/* Browser autofill would paint a pale box with dark text on the ink plate. */
+.input:autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  box-shadow: 0 0 0 100px var(--color-surface) inset;
+}
+
 .input[aria-invalid="true"] {
   border-color: var(--color-ink);
   border-width: 2px;
@@ -48,13 +62,13 @@
 
 textarea.input {
   resize: vertical;
-  min-height: 160px;
+  min-height: 176px;
 }
 
 .error {
-  font-size: 14px;
-  line-height: 20px;
-  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  margin: 10px 0 0;
   color: var(--color-ink);
 }
 
@@ -67,16 +81,25 @@ textarea.input {
 }
 
 .message {
-  font-size: 18px;
-  line-height: 28px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  max-width: var(--measure);
   color: var(--color-ink);
-  margin: 16px 0 0;
+  margin: 24px 0 0;
+  text-wrap: pretty;
 }
 
 .message a {
   text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .submit {
-  margin-top: 8px;
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
 }

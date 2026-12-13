@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { z } from "zod";
 import { audit } from "@/cms/audit";
 import { currentStaff } from "@/cms/auth";
+import { uploadRefusal } from "@/cms/upload-guard";
 import { MAX_UPLOAD_BYTES, UploadError } from "@/cms/media/process";
 import { addMedia, replaceMedia } from "@/cms/media/store";
 
@@ -14,14 +15,14 @@ import { addMedia, replaceMedia } from "@/cms/media/store";
  */
 export async function POST(request: Request) {
   await connection();
+  // Repeats proxy.ts's rules (this address skips it): Studio's host only.
+  const refusal = uploadRefusal(request.headers);
+  if (refusal === "not-found") return json({ error: "Not found." }, 404);
   const staff = await currentStaff();
   if (!staff) return json({ error: "Your session ended. Sign in again." }, 401);
 
   // Only Studio's own pages may upload (no other site can make your browser do it).
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (!origin || !host || new URL(origin).host !== host)
-    return json({ error: "Upload refused." }, 403);
+  if (refusal === "forbidden") return json({ error: "Upload refused." }, 403);
 
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > MAX_UPLOAD_BYTES + 64 * 1024)
@@ -41,7 +42,9 @@ export async function POST(request: Request) {
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
     if (typeof replace === "string" && replace) {
-      const id = z.uuid().parse(replace);
+      const parsed = z.uuid().safeParse(replace);
+      if (!parsed.success) return json({ error: "Upload refused." }, 400);
+      const id = parsed.data;
       const media = await replaceMedia(id, buffer, file.name);
       await audit({ actor: { type: "staff", id: staff.id }, action: "media.replaced", target: id });
       return json({ media, replaced: true });

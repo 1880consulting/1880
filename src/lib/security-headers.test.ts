@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   contentSecurityPolicy,
   frameContext,
+  isPrivatePath,
   securityHeaders,
   VIDEO_ORIGINS,
 } from "./security-headers";
@@ -115,5 +116,14 @@ describe("security headers", () => {
     );
     expect(csp).toContain("font-src 'self' https://use.typekit.net;");
     expect(csp).toContain("connect-src 'self' https://use.typekit.net https://p.typekit.net;");
+  });
+});
+
+describe("isPrivatePath", () => {
+  it("marks Studio and shared previews private (no analytics, never stored)", () => {
+    for (const p of ["/admin", "/admin/login", "/admin/pages/x", "/preview/abc"])
+      expect(isPrivatePath(p)).toBe(true);
+    for (const p of ["/", "/contact", "/administrator", "/previews", "/work/admin"])
+      expect(isPrivatePath(p)).toBe(false);
   });
 });

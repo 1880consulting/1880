@@ -1,8 +1,20 @@
 "use server";
 
 import { after } from "next/server";
+import { clientIp } from "@/cms/auth";
 import { createInquiry, retryAlerts, sendAlert } from "@/cms/inquiries";
+import { rateLimit } from "@/cms/rate-limit";
 import { inquirySchema, type InquiryField, type InquiryState } from "@/lib/inquiry";
+
+/**
+ * How many messages one address may send: a person sends one, maybe two; a
+ * script sending hundreds would fill the inbox and the team's email. Checked
+ * in the database, so it holds across restarts.
+ */
+const INQUIRY_LIMITS = [
+  { window: 15 * 60, limit: 5 },
+  { window: 24 * 60 * 60, limit: 20 },
+] as const;
 
 export async function sendInquiry(_prev: InquiryState, form: FormData): Promise<InquiryState> {
   const raw = {
@@ -29,6 +41,19 @@ export async function sendInquiry(_prev: InquiryState, form: FormData): Promise<
   // Save first: once it's in the inbox, the lead is safe even if email fails.
   let id: string;
   try {
+    // Too many from one address: the form says it didn't go through and
+    // offers the email address instead, so a real person still reaches 1880.
+    // (Not on a developer's computer, where every test comes from one address.)
+    if (process.env.NODE_ENV !== "development") {
+      const ip = await clientIp();
+      for (const { window, limit } of INQUIRY_LIMITS) {
+        const rl = await rateLimit(`inquiry:ip:${ip}:${window}`, limit, window);
+        if (!rl.ok) {
+          console.warn(`[contact] rate limited ${ip}`);
+          return { status: "unavailable", values };
+        }
+      }
+    }
     id = await createInquiry(parsed.data);
   } catch (err) {
     console.error("[contact] could not save inquiry", err);

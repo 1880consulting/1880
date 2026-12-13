@@ -101,10 +101,69 @@
   color: var(--color-muted);
 }
 
+/*
+ * Display headline (Design Guide, section III): Bodoni, letterspaced all caps,
+ * with a terminal period (add it with headline() from src/site/ui/text.ts).
+ * Section headlines run 40-56px; Bodoni's hairlines need at least ~24px, so
+ * never use this for labels or buttons.
+ */
+.display {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 2.4rem + 1.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Long caps words ("COMMUNICATIONS.") must fit a phone's line without breaking. */
+@media (max-width: 560px) {
+  .display {
+    font-size: max(26px, 8.2vw);
+  }
+}
+
+/*
+ * Oversized numeral (section V): a giant Bodoni figure in band gray, used as a
+ * list marker (01, 02, 03). Decoration: mark it aria-hidden.
+ */
+.numeral {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(56px, 3rem + 4vw, 120px);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--color-band);
+  font-variant-numeric: lining-nums;
+  user-select: none;
+}
+
+/* Body copy: 18-20px at 1.6. */
+.body {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+/* Hairline rule between editorial units: ink, or band gray with .light. */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+  margin: 0;
+}
+
+.rule.light {
+  border-top-color: var(--color-band);
+}
+
 .eyebrow {
   font-size: 12px;
   line-height: 16px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted);

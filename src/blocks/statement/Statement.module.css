@@ -1,3 +1,14 @@
+/* Display statement: 72-120px on desktop, about a third smaller on phones. */
+.text {
+  margin: 0;
+  font-size: clamp(40px, 1.25rem + 4.6vw, 96px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  max-width: 13em;
+  text-wrap: balance;
+}
+
 .word {
   transition: color 0.9s var(--ease);
 }
@@ -12,6 +23,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .word,
   .ready .word {
     color: var(--color-ink);
     transition: none;

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { listPublishedSlugs } from "@/cms/content/store";
 import type { WorkFields } from "../collections";
 import { CONTENT_TYPES } from "../cms";
 import { site } from "../content";
 import { getPublishedEntry, getPublishedList, getRedirect } from "../pages";
 import { caseStudyJsonLd, entryMetadata, JsonLd, serviceJsonLd } from "../seo";
+import { NotFoundPage } from "../NotFoundView";
 import { EntryView } from "./EntryView";
 
 /** Shared by /work/[slug] and /services/[slug]. */
@@ -37,12 +38,12 @@ export async function entryPageMetadata(type: "work" | "service", slug: string):
 }
 
 export async function EntryPage({ type, slug }: { type: "work" | "service"; slug: string }) {
-  if (slug === PLACEHOLDER) notFound();
+  if (slug === PLACEHOLDER) return <NotFoundPage />;
   const page = await getPublishedEntry(type, slug);
   if (!page) {
     const moved = await getRedirect(CONTENT_TYPES[type].path(slug));
     if (moved) permanentRedirect(moved.toPath);
-    notFound();
+    return <NotFoundPage />;
   }
   const [services, work] = await Promise.all([
     getPublishedList("service"),

@@ -1,77 +1,80 @@
+/*
+ * Two columns on white: the logotype on the left, the story on the right. The
+ * mark keeps clear space of at least the height of its "0" (Design Guide II);
+ * its height is 0.394 of its width.
+ */
 .inner {
-  --wrap-gap: 56px;
+  --mark: clamp(180px, 22vw, 340px);
+  --wrap-direction: row;
+  --wrap-align: flex-start;
+  --wrap-gap: calc(var(--mark) * 0.5);
 }
 
-/* The mark is a signature here, not a headline: the hero already carries the big one. */
-.year {
-  overflow: hidden;
+.mark {
+  flex: none;
+  width: var(--mark);
   line-height: 0;
-  width: min(100%, 440px);
+  color: var(--color-ink);
 }
 
-.year svg {
+.mark svg {
   display: block;
   width: 100%;
   height: auto;
-  fill: var(--color-ink);
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 40px 48px;
-}
-
-.row .lead {
-  flex: 1.4 1 0;
-  min-width: 0;
-  font-size: 40px;
-  line-height: 48px;
-}
-
-.close {
+.story {
   flex: 1 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 48px;
+  /* Line the story's cap height up with the top of the mark. */
+  margin-top: -0.2em;
 }
 
-.close .detail {
-  font-size: 20px;
-  line-height: 28px;
+.lead {
+  margin: 0;
+  font-size: clamp(30px, 1.25rem + 1.6vw, 44px);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  max-width: 17em;
+  text-wrap: pretty;
 }
 
-.close .closeLine {
-  font-size: 36px;
-  line-height: 40px;
+.close {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.close hr {
+  margin-bottom: 8px;
+}
+
+/* Pull line in Bodoni: above its 24px floor at every size. */
+.closeLine {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 1.25rem + 1.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 @media (max-width: 900px) {
-  .row .lead,
-  .close {
-    flex: 1 1 100%;
+  .inner {
+    --wrap-direction: column;
+    --wrap-gap: calc(var(--mark) * 0.5);
+  }
+
+  .story {
+    margin-top: 0;
   }
 }
 
 @media (max-width: 560px) {
-  .year {
-    width: min(100%, 280px);
-  }
-
-  .row .lead {
-    font-size: 30px;
-    line-height: 36px;
-  }
-
-  .close .closeLine {
-    font-size: 28px;
-    line-height: 32px;
-  }
-
-  .close .detail {
-    font-size: 18px;
-    line-height: 26px;
+  .story {
+    gap: 40px;
   }
 }

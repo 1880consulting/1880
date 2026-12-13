@@ -109,6 +109,15 @@ describe("one-time links", () => {
     expect(await consumeToken(token, ["login"])).toBeNull();
   });
 
+  it("ignore values that can't be a token (empty, huge, not a string)", async () => {
+    await activeStaff("ada@example.com");
+    for (const bad of ["", "x".repeat(5000), 42 as unknown as string]) {
+      expect(await peekToken(bad, ["login"])).toBeNull();
+      expect(await consumeToken(bad, ["login"])).toBeNull();
+      expect(await getSessionStaff(bad)).toBeNull();
+    }
+  });
+
   it("can't be used twice even at the same moment", async () => {
     const id = await activeStaff("ada@example.com");
     const token = await issueToken(id, "login");

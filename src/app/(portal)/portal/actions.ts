@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { z } from "zod";
 import { audit } from "@/cms/audit";
 import { clientIp } from "@/cms/auth";
@@ -61,21 +62,30 @@ export async function requestClientLink(
 
   const user = await findClientUserByEmail(addr);
   if (user?.status === "active" && (await clientAreasFor(user.id)).length > 0) {
-    const token = await issueClientToken(user.id, "login");
+    // Made and emailed after the answer is sent, so the answer takes as long
+    // whether or not the address has access (timing gives nothing away).
     const next = safePortalNext(form.get("next"));
-    const link = `${await portalOrigin()}/auth?token=${token}${next !== "/" ? `&next=${encodeURIComponent(next)}` : ""}`;
-    const mail = clientLoginEmail(user.name, link);
-    const result = await sendMail({ to: [user.email], ...mail });
-    if (!result.ok) {
-      // On a developer's computer there's no email: print the link instead.
-      if (process.env.NODE_ENV === "development")
-        console.info(`\n[portal] ${mail.subject} for ${user.email}:\n${link}\n`);
-      else console.error("[portal] could not email link", result.error);
-    }
-    await audit({
-      actor: { type: "client", id: user.id },
-      action: "client.link_sent",
-      detail: { ip, emailed: result.ok },
+    const origin = await portalOrigin();
+    after(async () => {
+      try {
+        const token = await issueClientToken(user.id, "login");
+        const link = `${origin}/auth?token=${token}${next !== "/" ? `&next=${encodeURIComponent(next)}` : ""}`;
+        const mail = clientLoginEmail(user.name, link);
+        const result = await sendMail({ to: [user.email], ...mail });
+        if (!result.ok) {
+          // On a developer's computer there's no email: print the link instead.
+          if (process.env.NODE_ENV === "development")
+            console.info(`\n[portal] ${mail.subject} for ${user.email}:\n${link}\n`);
+          else console.error("[portal] could not email link", result.error);
+        }
+        await audit({
+          actor: { type: "client", id: user.id },
+          action: "client.link_sent",
+          detail: { ip, emailed: result.ok },
+        });
+      } catch (err) {
+        console.error("[portal] could not send link", err);
+      }
     });
   }
   return { status: "sent", email: raw };

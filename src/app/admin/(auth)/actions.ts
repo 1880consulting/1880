@@ -2,6 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { audit } from "@/cms/audit";
 import { clientIp, currentStaff, endSession, linkOrigin, safeNext, startSession } from "@/cms/auth";
@@ -116,22 +117,31 @@ async function emailLink(form: FormData, purpose: "login" | "reset"): Promise<Fo
 
   const user = await findStaffByEmail(addr);
   if (user?.status === "active") {
-    const token = await issueToken(user.id, purpose);
-    const path = purpose === "login" ? "/admin/link" : "/admin/set-password";
-    const link = `${await linkOrigin()}${path}?token=${token}`;
-    const mail =
-      purpose === "login" ? loginLinkEmail(user.name, link) : resetEmail(user.name, link);
-    const result = await sendMail({ to: [user.email], ...mail });
-    if (!result.ok) {
-      // On a developer's computer there's no email: print the link instead.
-      if (process.env.NODE_ENV === "development")
-        console.info(`\n[studio] ${mail.subject} for ${user.email}:\n${link}\n`);
-      else console.error("[studio] could not email link", result.error);
-    }
-    await audit({
-      actor: { type: "staff", id: user.id },
-      action: `staff.${purpose}_link_sent`,
-      detail: { ip },
+    // Made and emailed after the answer is sent, so the answer takes as long
+    // whether or not the address has an account (timing gives nothing away).
+    const origin = await linkOrigin();
+    after(async () => {
+      try {
+        const token = await issueToken(user.id, purpose);
+        const path = purpose === "login" ? "/admin/link" : "/admin/set-password";
+        const link = `${origin}${path}?token=${token}`;
+        const mail =
+          purpose === "login" ? loginLinkEmail(user.name, link) : resetEmail(user.name, link);
+        const result = await sendMail({ to: [user.email], ...mail });
+        if (!result.ok) {
+          // On a developer's computer there's no email: print the link instead.
+          if (process.env.NODE_ENV === "development")
+            console.info(`\n[studio] ${mail.subject} for ${user.email}:\n${link}\n`);
+          else console.error("[studio] could not email link", result.error);
+        }
+        await audit({
+          actor: { type: "staff", id: user.id },
+          action: `staff.${purpose}_link_sent`,
+          detail: { ip },
+        });
+      } catch (err) {
+        console.error("[studio] could not send link", err);
+      }
     });
   }
   return { status: "sent", email: raw };

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineBlock } from "@/cms/content/types";
 import { anchorSchema, linkSchema } from "../shared";
 
-/** A labeled list of services in large type, hairlines between. */
+/** A labeled, numbered list of services in large type, hairlines between. */
 export const servicesSchema = z.object({
   type: z.literal("services"),
   anchor: anchorSchema,
@@ -10,7 +10,7 @@ export const servicesSchema = z.object({
     .string()
     .max(40)
     .optional()
-    .meta({ title: "Small label", description: "Shown above the title, e.g. // What we do." }),
+    .meta({ title: "Small label", description: "Shown above the title, e.g. What we do." }),
   title: z.string().min(1).max(80).meta({ title: "Title" }),
   items: z
     .array(z.string().min(1).max(60))

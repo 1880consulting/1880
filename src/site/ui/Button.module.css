@@ -1,7 +1,13 @@
+/*
+ * The 1880 button: Neue Haas Grotesk, square, a drawn arrow for CTAs.
+ * Works on paper and on an ink plate ([data-tone="ink"] swaps the colors):
+ * every state keeps ink-on-paper contrast (about 16:1), and the ghost
+ * border stays above 3:1 on both.
+ */
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   align-self: flex-start;
   padding: 12px 24px;
   border: 1px solid var(--color-ink);
@@ -12,23 +18,26 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 0.7s var(--ease),
-    color 0.7s var(--ease),
-    border-color 0.7s var(--ease),
-    transform 0.7s var(--ease);
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 .button:hover,
 .button:focus-visible {
   background: transparent;
   color: var(--color-ink);
+  border-color: var(--color-ink);
 }
 
-.button:active {
-  transform: scale(0.98);
+/* Same ring as section.module.css draws, so either rule gives one 2px ring. */
+.button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 .button:disabled {
@@ -42,29 +51,40 @@
   border-color: var(--color-rule-strong);
 }
 
-.ghost:hover {
-  border-color: var(--color-ink);
-}
-
 /* Drawn arrow after the label (Libre Bodoni has no arrow glyph). */
 .arrow::after {
   content: "";
+  flex: none;
   display: inline-block;
   width: 22px;
   height: 10px;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5H21M16.5.5L21 5l-4.5 4.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E")
     no-repeat center / contain;
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
-.arrow:hover::after {
+.arrow:hover::after,
+.arrow:focus-visible::after {
   transform: translateX(4px);
+}
+
+/* Keep the arrow visible in Windows high-contrast mode. */
+@media (forced-colors: active) {
+  .arrow::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button,
   .arrow::after {
     transition: none;
+  }
+
+  .arrow:hover::after,
+  .arrow:focus-visible::after {
+    transform: none;
   }
 }

@@ -4,9 +4,10 @@ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 import styles from "./Reveal.module.css";
 
 /**
- * Fades its content in as it scrolls into view. Only content that starts
- * below the fold is hidden, so the first frame is complete, and everything
- * stays visible without JavaScript.
+ * Fades its content in as it scrolls into view: one quiet fade, a short rise,
+ * no blur. Only content that starts below the fold is hidden, so the first
+ * frame is complete, and everything stays visible without JavaScript or with
+ * reduced motion.
  */
 export function Reveal({
   as: Tag = "div",
@@ -15,7 +16,7 @@ export function Reveal({
   children,
 }: {
   as?: ElementType;
-  /** Stagger step: 0–4, 120ms each. */
+  /** Stagger step: 0–4, 100ms each. */
   delay?: 0 | 1 | 2 | 3 | 4;
   className?: string;
   children: ReactNode;
@@ -25,6 +26,7 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add(styles.pending);
     const io = new IntersectionObserver(
@@ -34,7 +36,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      { rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -44,7 +46,7 @@ export function Reveal({
     <Tag
       ref={ref}
       className={[styles.reveal, className].filter(Boolean).join(" ")}
-      style={delay ? { transitionDelay: `${delay * 120}ms` } : undefined}
+      style={delay ? { transitionDelay: `${delay * 100}ms` } : undefined}
     >
       {children}
     </Tag>

@@ -1,15 +1,66 @@
+/*
+ * Plain pages with no blocks (the not-found pages): paper, an eyebrow, a
+ * display headline, a hairline and one line of body copy.
+ */
 .main {
-  max-width: 40rem;
+  width: 100%;
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  min-height: max(400px, 56svh);
   margin: 0 auto;
-  padding: 96px var(--gutter);
+  padding: calc(env(safe-area-inset-top, 0px) + 112px) var(--gutter) 96px;
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .label {
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  margin: 0 0 28px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted);
-  border-bottom: 1px solid var(--color-rule);
-  padding-bottom: 8px;
-  margin-bottom: 32px;
+}
+
+/* Display headline (Design Guide, section III): Bodoni, letterspaced caps. */
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 1.6rem + 4.4vw, 96px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-hairline, var(--color-ink));
+  margin: 36px 0 32px;
+}
+
+.body {
+  margin: 0;
+  font-size: var(--text-body, 19px);
+  line-height: var(--leading-body, 1.6);
+  color: var(--color-muted);
+  max-width: var(--measure);
+}
+
+@media (max-width: 560px) {
+  .main {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
+    padding-bottom: 72px;
+    min-height: max(360px, 48svh);
+  }
+
+  .rule {
+    margin: 20px 0 24px;
+  }
+}
+
+/* The error page's "Try again" button. */
+.actions {
+  margin: 40px 0 0;
 }

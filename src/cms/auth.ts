@@ -1,4 +1,5 @@
 import "server-only";
+import { clientIpFrom } from "@/lib/client-ip";
 import { siteUrlSetting } from "@/lib/site-url";
 import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
@@ -71,8 +72,7 @@ export async function currentSessionToken(): Promise<string | undefined> {
 
 /** The visitor's IP address, for rate limits. Hostinger's front end sets X-Forwarded-For. */
 export async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return clientIpFrom(await headers());
 }
 
 /**
