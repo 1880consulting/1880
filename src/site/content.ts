@@ -87,7 +87,6 @@ export const home: PageContent = {
       anchor: "contact",
       title: "Contact Us",
       body: "We love talking strategy. Send us a message if you’d like to strategize together.",
-      showEmail: true,
     },
   ],
 };

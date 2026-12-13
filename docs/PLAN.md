@@ -64,6 +64,7 @@ Last updated: 2026-11-09
 | D53 | **Less Bodoni in the portal too** (extends D52). Bodoni only for page titles (greetings, sign-in, a document's title); document section headings, the document list, report figures and timeline items use Neue Haas Grotesk | Dec 12, Drew |
 | D54 | **One scrolling page, no top menu** (Kristin). The public site has no nav bar: visitors scroll the home page, and buttons lead to the contact form. Studio's "Menus and footer" screen becomes **Footer** (the top-menu settings are hidden; their saved values are kept so they can come back). The footer logo links home from other pages. Small changes like this merge without waiting for Drew once CI and the checks pass | Dec 12, Drew |
 | D55 | **The contact form is on the home page.** The contact band at the bottom (`#contact`) holds the form instead of a "Send Message." button (the block's button field is gone). `/contact` is retired: it redirects (308) to `/#contact`, so old links and 1880consulting.com's contact addresses still land on the form | Dec 12, Drew |
+| D56 | **No copy-email line under the contact form.** The contact band shows only its heading, text and the form (its "show the email" setting is gone). The footer can still show the address | Dec 13, Drew |
 
 ---
 
