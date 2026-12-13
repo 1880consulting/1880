@@ -141,8 +141,15 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // The icons' addresses carry a hash of the file (/icon.png?icon.<hash>.png),
+  // so browsers can keep them instead of asking again on every page.
+  if (ICONS.has(url.pathname) && url.search.length > 1) {
+    response.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  }
   return finish(response);
 }
+
+const ICONS = new Set(["/icon.png", "/apple-icon.png"]);
 
 export const config = {
   // Skip Next's own static files and the image optimizer, and Studio's upload
